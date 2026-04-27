@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kyrgyzstan Tourism — Semantic Search</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2028;
+      --border: #2b3440;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #4493f8;
+      --accent-hover: #5aa3ff;
+      --chip: #30363d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel);
+    }
+    header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+    header .status { font-size: 12px; color: var(--muted); }
+    header .status.ok::before { content: "● "; color: #3fb950; }
+    header .status.err::before { content: "● "; color: #f85149; }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .search-box {
+      background: var(--panel);
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    input[type="text"], select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input[type="text"] { flex: 1; }
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filters label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .filters select { padding: 6px 10px; font-size: 13px; }
+
+    .presets { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .presets .chip {
+      background: var(--chip);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .presets .chip:hover { border-color: var(--accent); }
+
+    .stats-line {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .results { display: flex; flex-direction: column; gap: 10px; }
+
+    .result {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .result .title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      display: block;
+    }
+    .result .title:hover { color: var(--accent); }
+    .result .url {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .result .meta {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .result .meta .badge {
+      background: var(--chip);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .result .meta .score {
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .result .snippet {
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--bg);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text);
+      border-left: 3px solid var(--accent);
+      white-space: pre-wrap;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+
+    .loading { color: var(--muted); text-align: center; padding: 40px; }
+    .empty { color: var(--muted); text-align: center; padding: 40px; }
+    .error {
+      background: rgba(248, 81, 73, 0.1);
+      border: 1px solid #f85149;
+      color: #f85149;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Kyrgyzstan Tourism — Semantic Search</h1>
+    <div id="status" class="status">checking...</div>
+  </header>
+
+  <main>
+    <div class="search-box">
+      <div class="search-row">
+        <input type="text" id="query" placeholder="например: юрт-кемпы на Иссык-Куле, trekking Ala-Archa, Pik Lenin"
+               autocomplete="off">
+        <button id="searchBtn">Искать</button>
+      </div>
+      <div class="filters">
+        <label>режим:</label>
+        <select id="mode">
+          <option value="docs">docs (документы)</option>
+          <option value="chunks">chunks (с сниппетами)</option>
+        </select>
+        <label>кол-во:</label>
+        <select id="k">
+          <option>5</option><option>10</option><option>20</option><option>30</option>
+        </select>
+        <label>категория:</label>
+        <select id="category"><option value="">— любая —</option></select>
+        <label>язык:</label>
+        <select id="language"><option value="">— любой —</option></select>
+        <label>источник:</label>
+        <select id="source_name"><option value="">— любой —</option></select>
+      </div>
+      <div class="presets">
+        <span class="chip" data-q="юрт-кемпы на Иссык-Куле">юрт-кемпы Иссык-Куль</span>
+        <span class="chip" data-q="trekking Ala-Archa">trekking Ala-Archa</span>
+        <span class="chip" data-q="Pik Lenin base camp">Pik Lenin base camp</span>
+        <span class="chip" data-q="horseback riding tours">конные туры</span>
+        <span class="chip" data-q="ski resort Karakol">ski Karakol</span>
+        <span class="chip" data-q="Silk Road Osh bazaar">Шёлковый путь, Ош</span>
+        <span class="chip" data-q="petroglyphs Cholpon-Ata">петроглифы Чолпон-Ата</span>
+      </div>
+    </div>
+
+    <div id="statsLine" class="stats-line"></div>
+    <div id="output"></div>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const API = ""; // same origin
+
+    async function fetchJSON(url, opts) {
+      const r = await fetch(url, opts);
+      if (!r.ok) {
+        const text = await r.text().catch(() => "");
+        throw new Error(`HTTP ${r.status} ${r.statusText} — ${text}`);
+      }
+      return r.json();
+    }
+
+    async function checkHealth() {
+      try {
+        const h = await fetchJSON(`${API}/health`);
+        const ok = h.status === "ok";
+        $("status").textContent = ok
+          ? `model ready · qdrant ${h.qdrant_connected ? "ok" : "err"} · ${h.collections.join(", ")}`
+          : `degraded: model=${h.model_loaded} qdrant=${h.qdrant_connected}`;
+        $("status").className = "status " + (ok ? "ok" : "err");
+      } catch (e) {
+        $("status").textContent = "API недоступен";
+        $("status").className = "status err";
+      }
+    }
+
+    async function loadFilters() {
+      try {
+        const f = await fetchJSON(`${API}/filters`);
+        const fill = (sel, values) => {
+          values.forEach(v => {
+            const o = document.createElement("option");
+            o.value = v; o.textContent = v;
+            sel.appendChild(o);
+          });
+        };
+        fill($("category"), f.categories);
+        fill($("language"), f.languages);
+        fill($("source_name"), f.sources);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function search() {
+      const query = $("query").value.trim();
+      if (!query) return;
+      const payload = {
+        query,
+        k: parseInt($("k").value, 10),
+        mode: $("mode").value,
+        category: $("category").value || null,
+        language: $("language").value || null,
+        source_name: $("source_name").value || null,
+      };
+      $("output").innerHTML = '<div class="loading">Ищу...</div>';
+      $("statsLine").textContent = "";
+      $("searchBtn").disabled = true;
+      const t0 = performance.now();
+      try {
+        const res = await fetchJSON(`${API}/search`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const dt = (performance.now() - t0).toFixed(0);
+        render(res, dt);
+      } catch (e) {
+        $("output").innerHTML = `<div class="error">Ошибка: ${e.message}</div>`;
+      } finally {
+        $("searchBtn").disabled = false;
+      }
+    }
+
+    function escapeHtml(s) {
+      return (s || "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function render(res, dtMs) {
+      $("statsLine").textContent =
+        `Найдено ${res.count} · режим: ${res.mode} · ${dtMs} мс`;
+      if (!res.hits.length) {
+        $("output").innerHTML = '<div class="empty">Ничего не найдено</div>';
+        return;
+      }
+      const html = res.hits.map((h, i) => `
+        <div class="result">
+          <a class="title" href="${escapeHtml(h.url)}" target="_blank" rel="noopener">
+            ${i + 1}. ${escapeHtml(h.title || "(без заголовка)")}
+          </a>
+          <div class="url">${escapeHtml(h.url)}</div>
+          <div class="meta">
+            <span class="badge score">score ${h.score.toFixed(3)}</span>
+            <span class="badge">${escapeHtml(h.source_name)}</span>
+            <span class="badge">${escapeHtml(h.source_category)}</span>
+            <span class="badge">lang: ${escapeHtml(h.language)}</span>
+            ${h.chunk_index != null ? `<span class="badge">chunk #${h.chunk_index + 1}</span>` : ""}
+          </div>
+          ${h.snippet ? `<div class="snippet">${escapeHtml(h.snippet)}</div>` : ""}
+        </div>
+      `).join("");
+      $("output").innerHTML = `<div class="results">${html}</div>`;
+    }
+
+    $("searchBtn").addEventListener("click", search);
+    $("query").addEventListener("keydown", (e) => { if (e.key === "Enter") search(); });
+    document.querySelectorAll(".chip").forEach(c => {
+      c.addEventListener("click", () => {
+        $("query").value = c.dataset.q;
+        search();
+      });
+    });
+
+    checkHealth();
+    loadFilters();
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+{
+  "country": "Kyrgyzstan",
+  "category": "tourism_websites",
+  "purpose": "Источники контента для B2C тур-платформы по Кыргызстану (достопримечательности, маршруты, юрт-кемпы, треккинг, культурный контент)",
+  "last_updated": "2026-04-25",
+  "categories": {
+    "official_government": [
+      {
+        "name": "Discover Kyrgyzstan",
+        "url": "https://www.discoverkyrgyzstan.org/",
+        "description": "Официальный туристический портал — достопримечательности, регионы, культура"
+      },
+      {
+        "name": "Visit Kyrgyzstan (Rural Tourism Alliance)",
+        "url": "https://visitkyrgyzstan.kg/",
+        "description": "Альянс сельского туризма — туры, юрт-кемпы, опыт"
+      }
+    ],
+    "travel_guides_portals": [
+      {
+        "name": "Too.kg",
+        "url": "https://too.kg/",
+        "description": "Детальный путеводитель: достопримечательности с GPS, описания, маршруты, погранпропуска"
+      },
+      {
+        "name": "Advantour Kyrgyzstan",
+        "url": "https://www.advantour.com/kyrgyzstan/",
+        "description": "Богатый контент по регионам, городам, культуре"
+      },
+      {
+        "name": "Kyrgyz Trip",
+        "url": "https://kyrgyztrip.com/",
+        "description": "Треккинг и приключенческие маршруты"
+      }
+    ],
+    "major_tour_operators": [
+      {
+        "name": "Kyrgyz Concept",
+        "url": "https://concept.kg/",
+        "description": "Один из старейших туроператоров, 34 года — много описаний туров и маршрутов"
+      },
+      {
+        "name": "Ak-Sai Travel",
+        "url": "https://ak-sai.com/",
+        "description": "Крупнейший adventure-оператор, с 1998, альпинизм/треккинг/хели-ски, детальные описания маршрутов"
+      },
+      {
+        "name": "Tien-Shan Travel",
+        "url": "https://www.tien-shan.com/",
+        "description": "Один из первых туроператоров, с 1988: альпинизм, треккинг, Шёлковый путь"
+      },
+      {
+        "name": "Asia Mountains",
+        "url": "https://asiamountains.net/",
+        "description": "Adventure-туроператор, детальные описания природных объектов"
+      },
+      {
+        "name": "Kyrgyz Life",
+        "url": "https://kyrgyzlife.com/",
+        "description": "Треккинг, юрт-лагеря, конные туры по Терскей Ала-Тоо"
+      },
+      {
+        "name": "MasterTour",
+        "url": "https://mastertour.kg/",
+        "description": "Авторские туры по Кыргызстану"
+      },
+      {
+        "name": "Kettik Tours",
+        "url": "https://kettiktours.com/",
+        "description": "Туроператор по Кыргызстану — авторские туры (горнолыжные, треккинг, обзорные), маршруты, цены, регионы"
+      }
+    ],
+    "specialized_adventure": [
+      {
+        "name": "CBT Kyrgyzstan",
+        "url": "https://cbtkyrgyzstan.kg/",
+        "description": "Community Based Tourism — сельский туризм, гестхаусы, юрт-стэи по всей стране"
+      },
+      {
+        "name": "Visit Alay",
+        "url": "https://visitalay.com/",
+        "description": "Туры и маршруты по Алайскому региону (Пик Ленина, Сары-Могол)"
+      },
+      {
+        "name": "Destination Karakol",
+        "url": "https://destinationkarakol.com/",
+        "description": "DMO Каракола: директория юрт-кемпов, гестхаусов, треккинг-маршрутов"
+      },
+      {
+        "name": "Trekking Union of Kyrgyzstan",
+        "url": "https://tuk.kg/",
+        "description": "Ассоциация треккинга — маршруты, гиды"
+      }
+    ],
+    "booking_platforms": [
+      {
+        "name": "Booking.com - Kyrgyzstan",
+        "url": "https://www.booking.com/country/kg.html",
+        "description": "Отели, юрт-кемпы, гестхаусы — координаты, фото, отзывы"
+      },
+      {
+        "name": "Tripadvisor - Kyrgyzstan",
+        "url": "https://www.tripadvisor.com/Tourism-g293947-Kyrgyzstan-Vacations.html",
+        "description": "Достопримечательности, рестораны, отели, пользовательские отзывы"
+      },
+      {
+        "name": "Airbnb - Kyrgyzstan",
+        "url": "https://www.airbnb.com/kyrgyzstan/stays",
+        "description": "Юрты, гестхаусы, частное жильё"
+      }
+    ],
+    "media_blogs": [
+      {
+        "name": "Caravanistan",
+        "url": "https://caravanistan.com/kyrgyzstan/",
+        "description": "Самый влиятельный англоязычный гид по Центральной Азии — богатый контент, маршруты, практические советы"
+      }
+    ],
+    "specialized_niche": [
+      {
+        "name": "Karakol Ski Base",
+        "url": "https://karakol-ski.kg/",
+        "description": "Главный горнолыжный курорт — зимний турконтент"
+      }
+    ]
+  }
+}

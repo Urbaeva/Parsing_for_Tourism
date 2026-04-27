@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# локальные/серверные данные Qdrant
+qdrant_storage/
+qdrant_data/
+
+# логи и временное
+*.log
+embed.log
+
+# секреты
+.env
+.env.*
+!.env.example
+
+# артефакты пайплайна — собираются локально, в репо не коммитим
+# (содержат скрапленный контент третьих сайтов — авторские права принадлежат им)
+parsed_data.json
+unified_data.json
+embeddings.json
+embeddings.npz
+embeddings.npy
